@@ -112,7 +112,9 @@ describe('ConsultarNovedadesClientePlexAdapter', () => {
     expect(result.response).toContain('<Novedades>');
     expect(result.response).toContain('<Clientes>');
     expect(result.response).toContain('<IdClienteFidely>77</IdClienteFidely>');
-    expect(result.response).toContain('<Sucursal>SUC-01</Sucursal>');
+    // Sucursal fija, no la del que consulta.
+    expect(result.response).toContain('<Sucursal>30</Sucursal>');
+    expect(result.response).not.toContain('<Sucursal>SUC-01</Sucursal>');
     expect(result.response).toContain('<FecNac>01/01/1990</FecNac>');
 
     // La marca de entrega avanza recién cuando la respuesta sale completa.
