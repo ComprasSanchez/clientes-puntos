@@ -17,6 +17,12 @@ import { NOVEDADES_PLEX_MAX_CLIENTES } from '@cliente/application/novedades-plex
  */
 const MAX_CLIENTES_POR_RESPUESTA = NOVEDADES_PLEX_MAX_CLIENTES;
 
+/**
+ * Sucursal fija en cada cliente de la respuesta. Plex no usa el campo; antes
+ * iba la del que consulta (6047). La del consumidor sigue siendo la marca de entrega.
+ */
+const SUCURSAL_NOVEDADES = '30';
+
 @Injectable()
 export class ConsultarNovedadesClientePlexAdapter {
   private readonly logger = new Logger(
@@ -85,7 +91,7 @@ export class ConsultarNovedadesClientePlexAdapter {
 
     const responseDto = PlexConsultarNovedadesClienteResponseMapper.fromDomain({
       clientes: clientesCanonicos,
-      sucursal,
+      sucursal: SUCURSAL_NOVEDADES,
     });
 
     const xmlObj =
